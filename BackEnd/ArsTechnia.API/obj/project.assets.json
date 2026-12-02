@@ -3781,11 +3781,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\54535214816\\source\\repos\\ArsTechnia\\ArsTechnia.API\\ArsTechnia.API.csproj",
+      "projectUniqueName": "C:\\Users\\54535214816\\Desktop\\ArsTechnia\\BackEnd\\ArsTechnia.API\\ArsTechnia.API.csproj",
       "projectName": "ArsTechnia.API",
-      "projectPath": "C:\\Users\\54535214816\\source\\repos\\ArsTechnia\\ArsTechnia.API\\ArsTechnia.API.csproj",
+      "projectPath": "C:\\Users\\54535214816\\Desktop\\ArsTechnia\\BackEnd\\ArsTechnia.API\\ArsTechnia.API.csproj",
       "packagesPath": "C:\\Users\\54535214816\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\54535214816\\source\\repos\\ArsTechnia\\ArsTechnia.API\\obj\\",
+      "outputPath": "C:\\Users\\54535214816\\Desktop\\ArsTechnia\\BackEnd\\ArsTechnia.API\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

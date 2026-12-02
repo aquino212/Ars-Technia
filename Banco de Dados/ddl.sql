@@ -24,6 +24,8 @@ CREATE TABLE Usuarios (
 );
 GO
 
+ALTER TABLE Usuarios ADD Imagem VARCHAR NULL;
+
 CREATE TABLE Locais (
     IdLocal INT PRIMARY KEY IDENTITY(1,1),
     Nome VARCHAR(100),

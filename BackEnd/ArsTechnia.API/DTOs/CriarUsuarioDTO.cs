@@ -23,5 +23,8 @@ namespace ArsTechnia.API.DTOs
         [RegularExpression("^(2|4)$",
             ErrorMessage = "Somente Professor ou Empresa podem se cadastrar.")]
         public int IdPapel { get; set; }
+
+        public IFormFile Imagem { get; set; }
+
     }
 }

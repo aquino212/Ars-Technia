@@ -2,6 +2,7 @@
 using ArsTechnia.API.Interfaces;
 using ArsTechnia.API.Models;
 using Microsoft.EntityFrameworkCore;
+using static System.Net.WebRequestMethods;
 
 namespace ArsTechnia.API.Services
 {
@@ -99,7 +100,7 @@ namespace ArsTechnia.API.Services
             }
 
             bool emailExiste = await _context.Usuarios
-                .AnyAsync(u => u.Email == email);
+            .AnyAsync(u => u.Email == email);
 
             if (emailExiste)
             {
@@ -116,18 +117,49 @@ namespace ArsTechnia.API.Services
                 Ativo = true
             };
 
-            _context.Usuarios.Add(usuario);
+            if (dados.Imagem.Length > 0 && dados.Imagem != null) {
+                string extensao = Path.GetExtension(dados.Imagem.FileName);
+                string nomeArquivo = $"{Guid.NewGuid()}{extensao}";
 
-            await _context.SaveChangesAsync();
+                string pastaRelativa = "wwwroot/imagens/";
+                string caminhoPasta = Path.Combine(Directory.GetCurrentDirectory(), pastaRelativa);
 
-            return new UsuarioDTO
+                //Garante que a pasta exista
+                if (!Directory.Exists(caminhoPasta))
+                    Directory.CreateDirectory(caminhoPasta);
+
+                string caminhoCompleto = Path.Combine(caminhoPasta, nomeArquivo);
+
+                using (FileStream stream = new FileStream(caminhoCompleto, FileMode.Create))
+                {
+                    await dados.Imagem.CopyToAsync(stream);
+                }
+
+                usuario.Imagem = nomeArquivo;
+
+            }
+
+            try
             {
-                IdUsuario = usuario.IdUsuario,
-                IdPapel = usuario.IdPapel ?? 0,
-                Nome = usuario.Nome ?? "",
-                Email = usuario.Email ?? "",
-                Ativo = usuario.Ativo ?? false
-            };
+                _context.Usuarios.Add(usuario);
+                await _context.SaveChangesAsync();
+                return new UsuarioDTO
+                {
+                    IdUsuario = usuario.IdUsuario,
+                    IdPapel = usuario.IdPapel ?? 0,
+                    Nome = usuario.Nome ?? "",
+                    Email = usuario.Email ?? "",
+                    Ativo = usuario.Ativo ?? false,
+                    Imagem = usuario.Imagem ?? "",
+                    Senha = usuario.Senha ?? ""
+                };
+            }
+            catch (Exception ex)
+            {
+                throw new Exception(
+                    "Ocorreu um erro ao cadastrar o usuário: " + ex.Message);
+            }
+
         }
 
         // Atualizar usuário

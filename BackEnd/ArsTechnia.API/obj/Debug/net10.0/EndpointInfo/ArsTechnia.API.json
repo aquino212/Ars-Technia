@@ -357,21 +357,65 @@
         "tags": [
           "Usuarios"
         ],
+        "parameters": [
+          {
+            "name": "Nome",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "maxLength": 100,
+              "minLength": 3,
+              "type": "string"
+            }
+          },
+          {
+            "name": "Email",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "maxLength": 150,
+              "minLength": 0,
+              "type": "string",
+              "format": "email"
+            }
+          },
+          {
+            "name": "Senha",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "maxLength": 100,
+              "minLength": 8,
+              "type": "string"
+            }
+          },
+          {
+            "name": "IdPapel",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "pattern": "^(2|4)$",
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
         "requestBody": {
           "content": {
-            "application/json": {
+            "multipart/form-data": {
               "schema": {
-                "$ref": "#/components/schemas/CriarUsuarioDTO"
-              }
-            },
-            "text/json": {
-              "schema": {
-                "$ref": "#/components/schemas/CriarUsuarioDTO"
-              }
-            },
-            "application/*+json": {
-              "schema": {
-                "$ref": "#/components/schemas/CriarUsuarioDTO"
+                "type": "object",
+                "properties": {
+                  "Imagem": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              },
+              "encoding": {
+                "Imagem": {
+                  "style": "form"
+                }
               }
             }
           }
@@ -613,39 +657,6 @@
           "dataHoraFim": {
             "type": "string",
             "format": "date-time"
-          }
-        },
-        "additionalProperties": false
-      },
-      "CriarUsuarioDTO": {
-        "required": [
-          "email",
-          "idPapel",
-          "nome",
-          "senha"
-        ],
-        "type": "object",
-        "properties": {
-          "nome": {
-            "maxLength": 100,
-            "minLength": 3,
-            "type": "string"
-          },
-          "email": {
-            "maxLength": 150,
-            "minLength": 0,
-            "type": "string",
-            "format": "email"
-          },
-          "senha": {
-            "maxLength": 100,
-            "minLength": 8,
-            "type": "string"
-          },
-          "idPapel": {
-            "pattern": "^(2|4)$",
-            "type": "integer",
-            "format": "int32"
           }
         },
         "additionalProperties": false

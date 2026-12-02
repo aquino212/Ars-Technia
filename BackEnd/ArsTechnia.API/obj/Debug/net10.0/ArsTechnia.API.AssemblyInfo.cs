@@ -15,7 +15,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ArsTechnia.API")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+9467afb388f0f8e413df1f1b89c9b344265375a6")]
 [assembly: System.Reflection.AssemblyProductAttribute("ArsTechnia.API")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ArsTechnia.API")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
